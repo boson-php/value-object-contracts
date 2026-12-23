@@ -7,17 +7,17 @@ namespace Boson\Contracts\ValueObject\Tests;
 use Boson\Contracts\ValueObject\IntValueObjectInterface;
 use Boson\Contracts\ValueObject\StringValueObjectInterface;
 use Boson\Contracts\ValueObject\ValueObjectInterface;
-use Testo\Assert\ExpectNoAssertions;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Note: Changing the behavior of these tests is allowed ONLY when updating
  *       a MAJOR version of the package.
  */
-#[Test]
-final class CompatibilityTest
+#[Group('boson-php/value-object-contracts')]
+final class CompatibilityTest extends TestCase
 {
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testValueObjectInterfaceCompatibility(): void
     {
         new class implements ValueObjectInterface {
@@ -27,7 +27,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testStringValueObjectInterfaceCompatibility(): void
     {
         new class implements StringValueObjectInterface {
@@ -39,7 +39,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testIntValueObjectInterfaceCompatibility(): void
     {
         new class implements IntValueObjectInterface {
